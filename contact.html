@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>임대 문의 | Contact</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+    <nav class="navbar glassmorphism">
+        <div class="nav-container">
+            <a href="index.html" class="logo">LOGIS PREMIUM</a>
+            <ul class="nav-links">
+                <li><a href="index.html">홈</a></li>
+                <li><a href="floor_guide.html">층별 안내</a></li>
+                <li><a href="tech_specs.html">주요 사양</a></li>
+                <li><a href="contact.html" class="active">임대 문의</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-content container">
+        <div class="contact-wrapper fade-in-up">
+            
+            <div class="contact-layout">
+                <!-- Location Info -->
+                <div class="contact-info glass-card">
+                    <h3>위치 안내</h3>
+                    <div class="map-placeholder">
+                        <img src="JPG/전면사진/전면사진1.jpg" onerror="this.src='https://via.placeholder.com/800x450'" alt="건물 전면" loading="lazy">
+                    </div>
+                    <div class="details">
+                        <div class="detail-item">
+                            <span class="label">주소</span>
+                            <span class="value">[상세 주소 입력 예정]</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">전화</span>
+                            <span class="value text-accent font-bold">1588-0000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">교통</span>
+                            <span class="value">고속도로 IC에서 5분 거리</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Container -->
+                <div class="contact-form-container glass-card">
+                    <h3>문의하기</h3>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">담당자 성함</label>
+                                <input type="text" id="name" placeholder="홍길동" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">연락처</label>
+                                <input type="tel" id="phone" pattern="^01[016789]-?([0-9]{3,4})-?([0-9]{4})$" placeholder="010-0000-0000" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">회사명</label>
+                            <input type="text" id="company" placeholder="(주)물류네트웍스">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">희망 면적 (평)</label>
+                            <input type="number" id="area" placeholder="예: 500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">문의 내용</label>
+                            <textarea id="message" rows="2" placeholder="보관하실 품목, 희망 입주일 등 상세 내용을 남겨주시면 더 정확한 상담이 가능합니다." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-large">상담 신청하기</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 프리미엄 물류창고 임대. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js?v=11"></script>
+</body>
+</html>

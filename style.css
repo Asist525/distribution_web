@@ -1,0 +1,684 @@
+/* style.css - V4 Design System */
+:root {
+    --color-base: #0F172A;
+    /* Slate Dark */
+    --color-accent: #F37021;
+    /* High-visibility Orange */
+    --color-surface: #1E293B;
+    --color-text: #F8FAFC;
+    --color-text-muted: #CBD5E1;
+
+    --font-primary: 'Pretendard', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* Account for fixed navbar when jumping to sections */
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-base);
+    color: var(--color-text);
+    line-height: 1.6;
+    font-size: 1rem;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Change from fixed height to min-height to prevent jitter */
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+/* Common Layout */
+.container {
+    max-width: 1600px;
+    /* Even wider for large screens */
+    margin: 0 auto;
+    padding: 0.5rem 3rem;
+    /* Adjusted side padding */
+}
+
+/* Glassmorphism */
+.glassmorphism {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(243, 112, 33, 0.3);
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0.5rem 0;
+    /* Compact navbar */
+}
+
+.nav-container {
+    max-width: 1600px;
+    /* Match container width */
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-accent);
+}
+
+/* Hero Section (Home) */
+.hero-home {
+    position: relative;
+    flex: 1;
+    /* Fill the main container */
+    background: url('JPG/전면사진/사진(냉동창고).jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 0 2rem;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+}
+
+/* Highlights (Home) */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Page Content wrapper for padding since headers are removed */
+.page-content {
+    padding-top: 5rem;
+    /* Increased top padding for better breathing room */
+    padding-bottom: 0.5rem;
+}
+
+.small-page-title {
+    font-size: 1.2rem;
+    /* Smaller title */
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    /* Reduced margin */
+    letter-spacing: 0.5px;
+}
+
+/* Floor Guide Layout - V4 Compact Scroll Spy */
+.floor-guide-layout {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 3rem;
+    /* Slightly more gap for wider layout */
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+/* Sidebar */
+.sidebar {
+    flex: 0 0 240px;
+    /* Slightly wider sidebar */
+    position: sticky;
+    top: 130px;
+    margin-top: 4.1rem;
+    /* Increased margin to perfectly align with the top of the photo gallery */
+}
+
+.floor-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    /* tighter gap */
+}
+
+.floor-link {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    /* tighter padding */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.floor-link:hover {
+    transform: scale(1.02);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.floor-link.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    transform: scale(1.02);
+}
+
+/* Floor Content Sections */
+.floor-content-sections {
+    flex: 1;
+    min-width: 0;
+}
+
+.floor-section {
+    display: none;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.floor-section.active {
+    display: block;
+}
+
+.pane-header {
+    margin-bottom: 0.5rem;
+    /* Reduced margin */
+}
+
+.pane-header h2 {
+    font-size: 1.5rem;
+    /* Smaller title */
+    margin-bottom: 0.1rem;
+}
+
+.pane-header .highlight {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Gallery Swiper - V4 Ultra-Compact Layout */
+.gallery {
+    margin-bottom: 0.25rem;
+    /* Even tighter margin */
+}
+
+.gallery img {
+    width: 100%;
+    max-height: 350px;
+    /* Reduced to prevent scroll */
+    height: 50vh;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: white;
+}
+
+.swiper-pagination-bullet {
+    background: white;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--color-accent);
+}
+
+/* Table */
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.spec-table th,
+.spec-table td {
+    padding: 0.4rem 0.6rem;
+    /* Ultra-tight padding */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    font-size: 0.8rem;
+    /* Smaller font */
+}
+
+.spec-table th {
+    width: 25%;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.spec-table tr:last-child th,
+.spec-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Tech Specs */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem; /* slightly more gap */
+    align-items: stretch;
+    min-height: 60vh; /* Ensure grid takes up significant vertical space */
+}
+
+.specs-grid .spec-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* slightly more visible border */
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9)); /* gradient background */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+}
+
+.specs-grid .spec-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(243, 112, 33, 0.5); /* bright orange border on hover */
+    box-shadow: 0 15px 40px rgba(243, 112, 33, 0.15); /* orange glow */
+}
+
+.specs-grid .image-wrapper {
+    overflow: hidden;
+    width: 100%;
+    height: 300px; /* Increased height */
+}
+
+.specs-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.specs-grid .spec-card:hover img {
+    transform: scale(1.08); /* slight zoom in on hover */
+}
+
+.specs-grid .spec-info {
+    padding: 2.2rem; /* Increased padding */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.specs-grid .spec-info h3 {
+    font-size: 1.4rem;
+    color: var(--color-accent);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(243, 112, 33, 0.2);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.specs-grid .spec-info p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Contact Page Specifics */
+.contact-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.contact-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.contact-header .highlight {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    margin-bottom: 0;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Make form slightly wider */
+    gap: 2rem;
+    align-items: stretch;
+    width: 100%;
+}
+
+.contact-info,
+.contact-form-container {
+    padding: 2.5rem;
+}
+
+.contact-info h3,
+.contact-form-container h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 240px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.8rem;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.map-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.map-placeholder::after {
+    content: '※ Google Maps API 통합 예정';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.detail-item .label {
+    min-width: 50px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding-top: 0.1rem;
+}
+
+.detail-item .value {
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.font-bold {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 0.8rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    border-radius: 6px;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 2px rgba(243, 112, 33, 0.1);
+}
+
+.btn-large {
+    padding: 0.8rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 15px rgba(243, 112, 33, 0.3);
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #d95a10;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(243, 112, 33, 0.4);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* Stretch main to fill body */
+}
+
+footer {
+    text-align: center;
+    padding: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    background: var(--color-base);
+    /* Match base color */
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 2.25rem;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Adjust sidebar for mobile/tablet */
+    .floor-guide-layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .sidebar {
+        position: static;
+        flex: auto;
+        margin-bottom: 0.5rem;
+        position: sticky;
+        top: 60px;
+        /* Stick below mobile header */
+        background: var(--color-base);
+        z-index: 10;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .floor-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        gap: 0.75rem;
+    }
+
+    .floor-link {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .gallery img {
+        max-height: 300px;
+    }
+}

@@ -1,0 +1,4 @@
+node_modules/
+inquiries.db
+.DS_Store
+*.log
